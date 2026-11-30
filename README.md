@@ -8,12 +8,10 @@ outfit based on the weather, what is clean, and your personal style.
 
 ## Try the app
 
-### **[Open DressWell: ai-wardrobe-stylist-beta.vercel.app](https://ai-wardrobe-stylist-beta.vercel.app/)**
+The finished app runs in your browser, with nothing to install. We send its address with our submission. It is designed
+for a phone, so on a computer it appears as a narrow column in the middle of the page.
 
-The finished app runs in your browser, with nothing to install. It is designed for a phone, so on a computer it appears
-as a narrow column in the middle of the page.
-
-1. Open the link in Chrome, Edge or Firefox.
+1. Open the address in Chrome, Edge or Firefox.
 2. Log in with email and password, using the demo account sent with our submission or your own new account. For a new
    account, open the link in the confirmation email (check your spam folder).
 3. Follow the [five-minute tour](docs/TRY-IT.md#a-five-minute-tour). A new account starts with an empty closet, so add
@@ -83,7 +81,7 @@ usedPrompts.md        AI audit log (Manuel); usedPrompts-thanh.md (Thanh)
 
 ## Developer setup
 
-To only try the app, use the link above. These steps are for running your own copy with your own Supabase project.
+To only try the app, see "Try the app" above. These steps are for running your own copy with your own Supabase project.
 
 **Requirements:** Node.js 22, a Supabase project, a Gemini API key, an OpenWeatherMap key, and a web browser or the
 Expo Go app on a phone.

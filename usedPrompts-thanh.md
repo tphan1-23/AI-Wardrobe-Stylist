@@ -195,7 +195,7 @@ Individual AI audit log for CSCI 4397/6397 (capstone). Manuel keeps his in `used
 ### 2026-11-30: README rewrite around the live web app
 
 - **Asked:** add the Vercel link to the README, then rewrite the README so it makes sense with the final product.
-- **AI produced:** a README that leads with the live link and how to try it, then features, build, developer setup and testing. It replaced old facts (iPhone only, 574 tests, migrations up to 0010, three functions).
+- **AI produced:** a README that leads with how to try the app (the live address was later removed at my request), then features, build, developer setup and testing. It replaced old facts (iPhone only, 574 tests, migrations up to 0010, three functions).
 - **Verified:** the live address returned 200; the unit tests were run (779 pass, 100% lines and functions).
 - **Not verified:** signing in and using the live site; the end-to-end scripts were not rerun (the README gives their 2026-11-06 results).
 
