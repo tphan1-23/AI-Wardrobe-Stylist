@@ -1,7 +1,9 @@
 # AI Wardrobe Stylist (DressWell)
 
-A mobile app that digitizes your closet from photos, tags every garment with AI vision, and suggests a daily outfit
-based on the weather, what is clean, and your personal style.
+A phone-first app that digitizes your closet from photos, tags every garment with AI vision, and suggests a daily
+outfit based on the weather, what is clean, and your personal style. It runs on a phone and in a web browser.
+
+**Live app:** [ai-wardrobe-stylist-beta.vercel.app](https://ai-wardrobe-stylist-beta.vercel.app/)
 
 > Capstone project for CSCI 4397 / 6397 *Software Engineering with AI* (Fall 2026).
 > Team: **Manuel Edwardo De La Rosa Modesto** (tech lead, AI logic) and **Thanh Phan** (product, auth, UI, plumbing).
@@ -42,8 +44,8 @@ All free tier, with one documented exception (Gemini billing, decision D20).
 - **Tests / CI:** Vitest with an 80% coverage gate, `tsc` type check, GitHub Actions
 
 ```
-Expo app (iPhone) --> Supabase: Postgres + Auth + Storage
-                          '--> Edge Functions --> Gemini (tagging), OpenWeatherMap (weather)
+Expo app (phone or browser) --> Supabase: Postgres + Auth + Storage
+                                    '--> Edge Functions --> Gemini (tagging), OpenWeatherMap (weather)
 ```
 
 More detail: [docs/architecture.md](docs/architecture.md) and [docs/api_endpoints.md](docs/api_endpoints.md).
@@ -80,8 +82,9 @@ cd frontend && npm install  # the app
    `GEMINI_API_KEY` and `OPENWEATHER_API_KEY` as Supabase secrets (`supabase secrets set ...`), never in the app.
 2. **Database.** Apply `supabase/migrations/0001` to `0010` to your project, in order (SQL Editor, then
    `notify pgrst, 'reload schema';`). See [docs/deployment.md](docs/deployment.md).
-3. **Run the app.** From `frontend/`: `npx expo start --tunnel -c`, then scan the QR code with the iPhone Camera.
-   Use the tunnel if the phone and laptop are on different networks. Google sign-in does not depend on it
+3. **Run the app.** From `frontend/`: `npx expo start --web` for a browser, or `npx expo start --tunnel -c` for a
+   phone (on an iPhone, scan the QR code with the Camera; on Android, scan it in Expo Go). Use the tunnel if the phone and laptop are on different
+   networks. Google sign-in does not depend on it
    (details in [docs/deployment.md](docs/deployment.md)).
 4. **Deploy the functions.** `npx supabase functions deploy analyze-garment generate-outfit update-preferences --project-ref <ref>`
    (full runbook in [brain/Work Plan.md](brain/Work%20Plan.md)).
