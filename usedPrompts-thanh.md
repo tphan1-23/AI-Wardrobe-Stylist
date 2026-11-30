@@ -185,6 +185,13 @@ Individual AI audit log for CSCI 4397/6397 (capstone). Manuel keeps his in `used
 - **Verified:** the live page and a sub-path return 200, the bundle has the correct Supabase URL and key, and no Gemini or weather key.
 - **Not verified:** logging in and using the app in a browser. Known web gaps: confirmation dialogs and Google sign-in.
 
+### 2026-11-29: Google sign-in on the website
+
+- **Asked:** make Google sign-in work on the Vercel site.
+- **AI produced:** a web path that sends the page to Google and back (`signInWithGoogleOnWeb`), session detection from the address on web only, a fixed error message for a failed return, tests and a deployment note. The phone flow is unchanged.
+- **Verified:** unit tests and the web and iOS builds.
+- **Not verified:** a real Google sign-in. It needs the site added to Supabase's Redirect URLs.
+
 ---
 
 ## Where the AI was wrong (friction summary)

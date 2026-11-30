@@ -188,7 +188,11 @@ These came from real incidents and findings:
 Vercel project, keep the Root Directory at the repo root and set `EXPO_PUBLIC_SUPABASE_URL` and
 `EXPO_PUBLIC_SUPABASE_ANON_KEY` (they are built into the bundle, so redeploy after changing them). Never add the Gemini
 or weather keys there. Not yet working in a browser: confirmation dialogs (`Alert.alert` does nothing, so removing a
-garment and leaving a household cannot be confirmed) and Google sign-in (it redirects to `dresswell://`).
+garment and leaving a household cannot be confirmed).
+
+**Google sign-in on the website** sends the page to Google and back to the site's own address. In Supabase,
+Authentication, URL Configuration, Redirect URLs, add `https://ai-wardrobe-stylist-beta.vercel.app/**` and keep the other
+entries (the Site URL stays as it is). Preview addresses are not on the list.
 
 ## 8. Known gaps and open decisions
 

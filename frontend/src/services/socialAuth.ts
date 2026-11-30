@@ -2,8 +2,9 @@
 // so it can be unit-tested without a device (see tests/socialAuth.test.ts).
 //
 // Google creates the account on first use, so one button covers sign-up and
-// log-in. It runs Supabase's OAuth flow in a system browser. (Apple sign-in was
-// dropped, decision D23: it needs the paid Apple Developer Program.)
+// log-in. The phone app runs Supabase's OAuth flow in a system browser; the website
+// sends the whole page to Google and back. (Apple sign-in was dropped, decision
+// D23: it needs the paid Apple Developer Program.)
 
 interface AuthError {
   message: string;
@@ -97,4 +98,31 @@ export async function signInWithGoogle(
   } catch {
     return failed(GOOGLE_FAILED);
   }
+}
+
+// The website: supabase-js sends the page to Google, and on the way back reads the session from the
+// address itself (`detectSessionInUrl` in supabase.ts). `origin` is the site's own address, which must
+// be on Supabase's Redirect URLs list, or Supabase falls back to the Site URL.
+export async function signInWithGoogleOnWeb(
+  client: Pick<SocialAuthClient, "signInWithOAuth">,
+  origin: string,
+): Promise<SocialResult> {
+  try {
+    const { error } = await client.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${origin}/`, skipBrowserRedirect: false },
+    });
+    return error ? failed(error.message) : { ok: true };
+  } catch {
+    return failed(GOOGLE_FAILED);
+  }
+}
+
+// The message to show when the website was sent back with a failed sign-in, or null. Choosing
+// "Cancel" on Google's consent screen is not an error. Anyone can write the text in a link's
+// address, so it is never shown.
+export function webRedirectError(url: string): string | null {
+  const parsed = parseAuthRedirect(url);
+  if (parsed?.kind !== "error" || /denied/i.test(parsed.message)) return null;
+  return GOOGLE_FAILED;
 }
