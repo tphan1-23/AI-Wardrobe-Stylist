@@ -175,6 +175,16 @@ Individual AI audit log for CSCI 4397/6397 (capstone). Manuel keeps his in `used
 - **Verified:** all migrations 0001 to 0009 run on an in-memory Postgres, with 32 checks (each limit accepted at the edge and refused one past it, null and empty values still allowed, the read-only check runs and returns zeros, long names at sign-up are cut and not refused, a normal name is untouched); 7 new tests that keep the migration's numbers equal to the app's constants; two deliberate breaks (adding a rewrite, changing a limit to 120) each made a test fail; 584 tests.
 - **Not verified:** on the real project. I still have to run the read-only check, then the file, in the Supabase SQL editor. The front-end type check fails on this branch only because the Apple package was uninstalled on another branch and `node_modules` is shared; it clears when that PR merges.
 
+### 2026-11-29: Vercel deploy showed "page doesn't exist"
+
+- **Asked:** why the app deployed on Vercel shows a missing page.
+- **AI produced:** found there was no `vercel.json` and the web packages were not installed; added `react-dom`, `react-native-web`, `@expo/metro-runtime`, a root `vercel.json` and a deployment note.
+- **Verified:** the web export succeeds locally and writes `index.html`; the Gemini and weather keys are not in the bundle. One test in `tests/handlers.test.ts` (dirty jacket in Style Swipe) fails both with and without these changes.
+- **Deployed:** I redeployed `main` by mistake once (same error). After I signed in to the Vercel CLI, the AI promoted the fix branch to production, before the PR was reviewed.
+- **Went wrong:** the Supabase key I entered in Vercel was cut off (22 of 46 characters). The AI found it by comparing the live bundle with my local file, replaced it and redeployed.
+- **Verified:** the live page and a sub-path return 200, the bundle has the correct Supabase URL and key, and no Gemini or weather key.
+- **Not verified:** logging in and using the app in a browser. Known web gaps: confirmation dialogs and Google sign-in.
+
 ---
 
 ## Where the AI was wrong (friction summary)

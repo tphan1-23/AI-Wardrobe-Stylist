@@ -182,6 +182,14 @@ These came from real incidents and findings:
 - **A bad app build:** the app is not distributed as a build; Expo Go loads whatever the dev server serves, so stopping or
   fixing the server is the rollback.
 
+## 7b. Web build on Vercel
+
+`vercel.json` at the repo root installs `frontend/`, exports the Expo web build and serves `frontend/dist`. In the
+Vercel project, keep the Root Directory at the repo root and set `EXPO_PUBLIC_SUPABASE_URL` and
+`EXPO_PUBLIC_SUPABASE_ANON_KEY` (they are built into the bundle, so redeploy after changing them). Never add the Gemini
+or weather keys there. Not yet working in a browser: confirmation dialogs (`Alert.alert` does nothing, so removing a
+garment and leaving a household cannot be confirmed) and Google sign-in (it redirects to `dresswell://`).
+
 ## 8. Known gaps and open decisions
 
 - **Hosting for non-developers.** Today everyone needs the dev server and Expo Go. Options: a hosted web build (the app
