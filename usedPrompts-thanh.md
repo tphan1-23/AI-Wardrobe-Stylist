@@ -180,7 +180,10 @@ Individual AI audit log for CSCI 4397/6397 (capstone). Manuel keeps his in `used
 - **Asked:** why the app deployed on Vercel shows a missing page.
 - **AI produced:** found there was no `vercel.json` and the web packages were not installed; added `react-dom`, `react-native-web`, `@expo/metro-runtime`, a root `vercel.json` and a deployment note.
 - **Verified:** the web export succeeds locally and writes `index.html`; the Gemini and weather keys are not in the bundle. One test in `tests/handlers.test.ts` (dirty jacket in Style Swipe) fails both with and without these changes.
-- **Not verified:** a real Vercel deploy, or the app in a browser. Known web gaps: confirmation dialogs and Google sign-in.
+- **Deployed:** I redeployed `main` by mistake once (same error). After I signed in to the Vercel CLI, the AI promoted the fix branch to production, before the PR was reviewed.
+- **Went wrong:** the Supabase key I entered in Vercel was cut off (22 of 46 characters). The AI found it by comparing the live bundle with my local file, replaced it and redeployed.
+- **Verified:** the live page and a sub-path return 200, the bundle has the correct Supabase URL and key, and no Gemini or weather key.
+- **Not verified:** logging in and using the app in a browser. Known web gaps: confirmation dialogs and Google sign-in.
 
 ---
 
