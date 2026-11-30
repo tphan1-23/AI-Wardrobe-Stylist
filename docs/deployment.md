@@ -187,8 +187,14 @@ These came from real incidents and findings:
 `vercel.json` at the repo root installs `frontend/`, exports the Expo web build and serves `frontend/dist`. In the
 Vercel project, keep the Root Directory at the repo root and set `EXPO_PUBLIC_SUPABASE_URL` and
 `EXPO_PUBLIC_SUPABASE_ANON_KEY` (they are built into the bundle, so redeploy after changing them). Never add the Gemini
-or weather keys there. Not yet working in a browser: confirmation dialogs (`Alert.alert` does nothing, so removing a
-garment and leaving a household cannot be confirmed).
+or weather keys there. Confirmation dialogs use the browser's own boxes
+(`services/dialog.ts` through `utils/alert.ts`; React Native's `Alert.alert` does nothing in a browser), and on a wide
+screen the app is a phone-width column. The live address is `https://ai-wardrobe-stylist-beta.vercel.app`, and the
+instructions for someone trying the app are in `docs/TRY-IT.md`.
+
+**Cost risk:** anyone who finds the address can create an account, and `analyze-garment` has no per-user daily cap, so
+each photo they add spends Gemini credits (D20). Keep the budget alert on, and add the cap before sharing the address
+widely.
 
 **Google sign-in on the website** sends the page to Google and back to the site's own address. In Supabase,
 Authentication, URL Configuration, Redirect URLs, add `https://ai-wardrobe-stylist-beta.vercel.app/**` and keep the other
@@ -196,9 +202,8 @@ entries (the Site URL stays as it is). Preview addresses are not on the list.
 
 ## 8. Known gaps and open decisions
 
-- **Hosting for non-developers.** Today everyone needs the dev server and Expo Go. Options: a hosted web build (the app
-  already builds for web with `react-dom` and `react-native-web`, but is untested in a browser), or a built iOS app
-  (needs the paid Apple Developer Program). Undecided (D22).
+- **Hosting for non-developers.** Solved for the browser by the Vercel web build (section 7b, D30). A built iOS app would
+  need the paid Apple Developer Program, so it is not planned (D22).
 - **Email deliverability and the Site URL** (emails may land in spam) are fixed once a
   real address and sending domain exist.
 - **Automated deploys.** CI runs checks on every PR; deploying the functions is a manual, confirmed step. A workflow that

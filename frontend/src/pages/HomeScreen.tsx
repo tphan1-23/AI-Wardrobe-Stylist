@@ -1,6 +1,7 @@
 import * as Clipboard from "expo-clipboard";
 import { useEffect, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { showAlert } from "../utils/alert";
 import { Button } from "../components/common/Button";
 import { ErrorLine } from "../components/common/ErrorLine";
 import { Icon } from "../components/common/Icon";
@@ -66,7 +67,7 @@ export function HomeScreen({ overview, onChanged }: Props) {
 
   function confirmLeave() {
     const lastMember = members.length <= 1;
-    Alert.alert(
+    showAlert(
       "Leave household?",
       lastMember
         ? "You are the last member, so the household will be deleted. Your clothes stay in your closet."

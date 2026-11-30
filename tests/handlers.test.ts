@@ -239,8 +239,19 @@ describe("handleGenerateOutfit with dresses and layers", () => {
     const a = await handleGenerateOutfit(USER, { date: "2026-10-05" }, today.generate);
     expect(a.ok && a.body.status === "ok" && a.body.outfit.layer).toBeUndefined();
     const explore = fakeBackend({ weather: COOL_WEATHER, garments: [...closet(), dirtyJacket] });
-    const e = await handleGenerateOutfit(USER, { date: "2026-10-05", purpose: "explore" }, explore.generate);
-    expect(e.ok && e.body.status === "ok" && e.body.outfit.layer).toBe("jacket");
+    // Style Swipe ideas no longer depend on the weather and vary from request to request (D29), so the jacket is not forced:
+    // over a range of random seeds it is sometimes part of an idea, which is only possible when dirty clothes are allowed.
+    const layers = new Set<unknown>();
+    for (let r = 0.02; r < 1; r += 0.07) {
+      const e = await handleGenerateOutfit(USER, { date: "2026-10-05", purpose: "explore" }, { ...explore.generate, random: () => r });
+      if (e.ok && e.body.status === "ok") layers.add(e.body.outfit.layer);
+    }
+    expect(layers.has("jacket")).toBe(true);
+    // And today's outfit never gets it, whatever the random number (it does not use one).
+    for (let i = 0; i < 5; i++) {
+      const t = await handleGenerateOutfit(USER, { date: "2026-10-05" }, { ...today.generate, random: () => i / 5 });
+      expect(t.ok && t.body.status === "ok" && t.body.outfit.layer).toBeUndefined();
+    }
   });
 
   it("is incomplete when there is a dress but no shoes, and saves nothing", async () => {

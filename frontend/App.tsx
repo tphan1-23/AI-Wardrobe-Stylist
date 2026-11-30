@@ -78,13 +78,18 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      {screen()}
+      {/* In a browser the app is a phone-width column in the middle of the page, not stretched across a wide screen. */}
+      <View style={styles.page}>
+        <View style={styles.column}>{screen()}</View>
+      </View>
       <StatusBar style="dark" />
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: colors.paper, alignItems: "center" },
+  column: { flex: 1, width: "100%", maxWidth: 480 },
   center: { flex: 1, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center", gap: 16, padding: 24 },
   error: { fontFamily: fonts.semibold, fontSize: 16, color: colors.ink, textAlign: "center" },
   actions: { alignSelf: "stretch", gap: 12 },

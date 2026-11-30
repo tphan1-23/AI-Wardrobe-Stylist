@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { showAlert } from "../utils/alert";
 import { CachedImage } from "../components/common/CachedImage";
 import { Button } from "../components/common/Button";
 import { ErrorLine } from "../components/common/ErrorLine";
@@ -113,7 +114,7 @@ export function GarmentEditScreen({ item, myId, members, onBack, onChanged, onRe
   }
 
   function confirmDelete() {
-    Alert.alert("Remove this garment?", "It will be removed from your closet, with its photo.", [
+    showAlert("Remove this garment?", "It will be removed from your closet, with its photo.", [
       { text: "Cancel", style: "cancel" },
       { text: "Remove", style: "destructive", onPress: remove },
     ]);

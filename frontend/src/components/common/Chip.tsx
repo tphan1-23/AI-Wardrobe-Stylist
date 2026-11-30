@@ -14,6 +14,8 @@ export function Chip({ label, selected, onPress, role = "checkbox" }: Props) {
     <Pressable
       accessibilityRole={role}
       accessibilityState={{ checked: selected }}
+      // The web version ignores accessibilityState, so a screen reader in a browser needs this to know what is selected.
+      aria-checked={selected}
       onPress={onPress}
       hitSlop={4}
       style={[styles.chip, selected ? styles.on : styles.off]}

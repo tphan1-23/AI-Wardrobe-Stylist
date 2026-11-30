@@ -24,13 +24,13 @@ lately is hard, so mornings are slow and clothes sit unused.
 | Closet inventory, clean / dirty status; wearing an outfit sends it to the laundry (shoes excepted) | Done |
 | History of worn outfits (7 days) and favorite outfits and clothes | Done |
 
-How to use it: [docs/user-guide.md](docs/user-guide.md). Current status and the roadmap are tracked in [brain/Work Plan.md](brain/Work%20Plan.md).
+**Want to try it? No iPhone or Mac needed: [docs/TRY-IT.md](docs/TRY-IT.md) has step-by-step instructions (in a browser, on your computer, or on an Android phone with the free Expo Go app).** How to use it: [docs/user-guide.md](docs/user-guide.md). Current status and the roadmap are tracked in [brain/Work Plan.md](brain/Work%20Plan.md).
 
 ## Tech stack
 
 All free tier, with one documented exception (Gemini billing, decision D20).
 
-- **App:** Expo (React Native) + TypeScript, tested on iPhone through Expo Go
+- **App:** Expo (React Native) + TypeScript, run on a phone through Expo Go (tested on iPhone) or in a web browser
 - **Backend:** Supabase (Postgres with Row Level Security, Auth, private file Storage). There is no custom server.
 - **AI logic:** three Supabase Edge Functions (Deno) over pure, unit-tested TypeScript modules
   - `analyze-garment`: a Gemini vision model tags a photo
@@ -66,7 +66,7 @@ usedPrompts.md        AI audit log (Manuel); usedPrompts-thanh.md (Thanh)
 
 ## Getting started
 
-**Requirements:** Node.js 22, the Expo Go app on an iPhone, and a Supabase project.
+**Requirements:** Node.js 22, a Supabase project, and either a web browser (`npx expo start --web`) or the Expo Go app on a phone. Step-by-step instructions for someone new to Expo: [docs/TRY-IT.md](docs/TRY-IT.md).
 
 ```bash
 git clone https://github.com/tphan1-23/AI-Wardrobe-Stylist

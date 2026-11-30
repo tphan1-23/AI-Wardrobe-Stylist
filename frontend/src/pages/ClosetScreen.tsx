@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Alert, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { showAlert } from "../utils/alert";
 import { Button } from "../components/common/Button";
 import { Chip } from "../components/common/Chip";
 import { ErrorLine } from "../components/common/ErrorLine";
@@ -79,10 +80,10 @@ export function ClosetScreen({ myId, myName, members, onAdd }: { myId: string; m
   // Hold a tile to remove that garment (and its photo) without opening it. Only the owner can.
   function confirmRemove(item: ClosetItem) {
     if (!isMine(item, myId)) {
-      Alert.alert("Not your garment", `Only ${ownerName(item, myId, members)} can remove it.`);
+      showAlert("Not your garment", `Only ${ownerName(item, myId, members)} can remove it.`);
       return;
     }
-    Alert.alert("Remove this garment?", `${garmentName(item)} will be removed from your closet, with its photo.`, [
+    showAlert("Remove this garment?", `${garmentName(item)} will be removed from your closet, with its photo.`, [
       { text: "Cancel", style: "cancel" },
       {
         text: "Remove",
