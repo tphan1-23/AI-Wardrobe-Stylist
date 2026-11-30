@@ -4,6 +4,8 @@ import {
   OAUTH_REDIRECT_URL,
   parseAuthRedirect,
   signInWithGoogle,
+  signInWithGoogleOnWeb,
+  webRedirectError,
   type AuthBrowser,
   type SocialAuthClient,
 } from "../frontend/src/services/socialAuth.ts";
@@ -122,6 +124,47 @@ describe("signInWithGoogle", () => {
       cancelled: false,
       error: expect.stringMatching(/did not finish/i),
     });
+  });
+});
+
+describe("Google sign-in on the website", () => {
+  const SITE = "https://site.example";
+
+  it("sends the whole page to Google and asks to come back to this site", async () => {
+    const client = fakeClient();
+    expect(await signInWithGoogleOnWeb(client, SITE)).toEqual({ ok: true });
+    expect(client.signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: { redirectTo: `${SITE}/`, skipBrowserRedirect: false },
+    });
+  });
+
+  it("reports an error starting the flow", async () => {
+    const rejected = fakeClient({
+      signInWithOAuth: vi.fn().mockResolvedValue({ data: { url: null }, error: { message: "provider is not enabled" } }),
+    });
+    expect(await signInWithGoogleOnWeb(rejected, SITE)).toEqual({
+      ok: false,
+      error: "provider is not enabled",
+      cancelled: false,
+    });
+    const offline = fakeClient({ signInWithOAuth: vi.fn().mockRejectedValue(new Error("offline")) });
+    expect(await signInWithGoogleOnWeb(offline, SITE)).toMatchObject({
+      ok: false,
+      error: expect.stringMatching(/did not finish/i),
+    });
+  });
+
+  it("shows a fixed message for a failed return, never the text from the address", () => {
+    for (const url of [`${SITE}/?error_description=Call+this+number`, `${SITE}/#error=server_error`]) {
+      expect(webRedirectError(url)).toBe("Google sign-in did not finish. Please try again.");
+    }
+  });
+
+  it("shows nothing after a cancel, a successful return or a normal visit", () => {
+    for (const url of [`${SITE}/#error=access_denied`, `${SITE}/#access_token=a&refresh_token=r`, `${SITE}/`]) {
+      expect(webRedirectError(url)).toBeNull();
+    }
   });
 });
 

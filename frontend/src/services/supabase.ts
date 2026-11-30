@@ -1,6 +1,7 @@
 import "react-native-url-polyfill/auto";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient } from "@supabase/supabase-js";
+import { Platform } from "react-native";
 import { supabaseAccountGateway, type AccountClientLike } from "./accountGateway";
 import { supabaseAddGateway, type AddClientLike } from "./addGateway";
 import { supabaseClosetGateway, type ClosetClientLike } from "./closetGateway";
@@ -22,7 +23,8 @@ export const supabase = createClient(url, anonKey, {
     storage: AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false,
+    // Only the website receives a Google sign-in in its own address.
+    detectSessionInUrl: Platform.OS === "web",
   },
 });
 

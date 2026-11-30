@@ -1,6 +1,6 @@
 import * as WebBrowser from "expo-web-browser";
-import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { Button } from "../components/common/Button";
 import { ErrorLine } from "../components/common/ErrorLine";
 import { Icon } from "../components/common/Icon";
@@ -8,7 +8,13 @@ import { Screen } from "../components/common/Screen";
 import { Segmented } from "../components/common/Segmented";
 import { TextField } from "../components/common/TextField";
 import { fieldForError, signIn, signUp, type AuthField } from "../services/auth";
-import { OAUTH_REDIRECT_URL, signInWithGoogle, type SocialResult } from "../services/socialAuth";
+import {
+  OAUTH_REDIRECT_URL,
+  signInWithGoogle,
+  signInWithGoogleOnWeb,
+  webRedirectError,
+  type SocialResult,
+} from "../services/socialAuth";
 import { supabase } from "../services/supabase";
 import { colors, fonts, type } from "../theme";
 
@@ -21,8 +27,18 @@ export function AuthScreen({ onForgotPassword }: { onForgotPassword: () => void 
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [socialBusy, setSocialBusy] = useState(false);
-  const [error, setError] = useState<{ field: AuthField; message: string } | null>(null);
+  const [error, setError] = useState<{ field: AuthField; message: string } | null>(() => {
+    const message = Platform.OS === "web" ? webRedirectError(window.location.href) : null;
+    return message ? { field: "form", message } : null;
+  });
   const [notice, setNotice] = useState<string | null>(null);
+
+  // Take a failed sign-in out of the address, so a refresh does not show it again.
+  useEffect(() => {
+    if (Platform.OS === "web" && webRedirectError(window.location.href)) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
 
   const isSignUp = mode === "sign_up";
   const errorFor = (field: AuthField) => (error?.field === field ? error.message : null);
@@ -64,11 +80,13 @@ export function AuthScreen({ onForgotPassword }: { onForgotPassword: () => void 
 
   const continueWithGoogle = () =>
     continueWith(() =>
-      signInWithGoogle(
-        supabase.auth,
-        { openAuthSessionAsync: WebBrowser.openAuthSessionAsync },
-        OAUTH_REDIRECT_URL,
-      ),
+      Platform.OS === "web"
+        ? signInWithGoogleOnWeb(supabase.auth, window.location.origin)
+        : signInWithGoogle(
+            supabase.auth,
+            { openAuthSessionAsync: WebBrowser.openAuthSessionAsync },
+            OAUTH_REDIRECT_URL,
+          ),
     );
 
   return (
